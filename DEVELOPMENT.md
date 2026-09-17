@@ -1,6 +1,28 @@
 # Developing nf-eessi
 
-This guide covers building, testing, and publishing the `nf-eessi` Nextflow plugin.
+This guide covers building, testing, publishing, and the architecture behind the `nf-eessi` Nextflow plugin.
+
+---
+
+## Architecture & Lifecycle Interception
+
+1. **Uses Native Extension Hooks Instead of Overrides**:
+   * It implements `TraceObserver` (`onProcessPending`), which is Nextflow's official event-driven lifecycle API to prepends a shell snippet to `task.config.beforeScript`.
+
+2. **Universal Executor Compatibility**:
+   * Because `beforeScript` is natively supported across all Nextflow executors (Local, Slurm, PBS, AWS Batch, Kubernetes, etc.), this single hook works universally without executor-specific code.
+
+3. **Zero Custom DSL Boilerplate for Users**:
+   * Users continue writing standard Nextflow code:
+     ```nextflow
+     process foo {
+         module 'Python/3.10.8-GCCcore-12.2.0'
+         ...
+     }
+     ```
+   * Nextflow's built-in `nxf_module_load` handles the module loading; the plugin simply ensures the EESSI environment/Lmod is initialized before `nxf_module_load` is called.
+
+---
 
 ## Prerequisites
 
