@@ -1,2 +1,2 @@
-# nextflow-plugin
-Nextflow plugin for EESSI
+# nf-eessi
+## A Nextflow plugin for EESSI
