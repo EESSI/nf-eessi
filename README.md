@@ -7,7 +7,7 @@ A Nextflow plugin to seamlessly integrate the [European Environment for Scientif
 `nf-eessi` enables Nextflow processes to load scientific software modules directly from the EESSI CVMFS repository (`/cvmfs/software.eessi.io/`) without requiring manual environment initialization in task scripts.
 
 When enabled, the plugin automatically:
-- Initializes the EESSI environment (`source /cvmfs/software.eessi.io/versions/<version>/init/bash`) in each process's `beforeScript` hook.
+- Initializes the EESSI environment (`source /cvmfs/software.eessi.io/versions/<version>/init/lmod/bash`) in each process's `beforeScript` hook.
 - Enables native Nextflow `module` directives (e.g. `module 'Python/3.10.8-GCCcore-12.2.0'`) to resolve modules provided by EESSI across all supported Nextflow executors (Local, Slurm, PBS, AWS Batch, etc.).
 
 ## Prerequisites
@@ -56,7 +56,7 @@ workflow {
 Run the pipeline:
 
 ```bash
-nextflow run main.nf -c eessi.config
+nextflow run main.nf -c nextflow.config
 ```
 
 For more details and runnable files, see the [`examples/`](examples/) directory.

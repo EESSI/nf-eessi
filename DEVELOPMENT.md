@@ -7,7 +7,7 @@ This guide covers building, testing, publishing, and the architecture behind the
 ## Architecture & Lifecycle Interception
 
 1. **Uses Native Extension Hooks Instead of Overrides**:
-   * It implements `TraceObserver` (`onProcessPending`), which is Nextflow's official event-driven lifecycle API to prepends a shell snippet to `task.config.beforeScript`.
+   * It implements `TraceObserver` (`onProcessPending`), which is Nextflow's official event-driven lifecycle API to prepend a shell snippet to `task.config.beforeScript`.
 
 2. **Universal Executor Compatibility**:
    * Because `beforeScript` is natively supported across all Nextflow executors (Local, Slurm, PBS, AWS Batch, Kubernetes, etc.), this single hook works universally without executor-specific code.

@@ -51,7 +51,7 @@ class EessiObserverTest extends Specification {
         observer.onProcessPending(taskHandler, Mock(TraceRecord))
 
         then:
-        taskConfig.getBeforeScript().contains('/cvmfs/software.eessi.io/versions/2023.06/init/bash')
+        taskConfig.getBeforeScript().contains('/cvmfs/software.eessi.io/versions/2023.06/init/lmod/bash')
         taskConfig.getBeforeScript().contains('export EESSI_SILENT=1')
     }
 
@@ -75,7 +75,7 @@ class EessiObserverTest extends Specification {
 
         then:
         def beforeScript = taskConfig.getBeforeScript()
-        beforeScript.contains('/cvmfs/software.eessi.io/versions/2025.06/init/bash')
+        beforeScript.contains('/cvmfs/software.eessi.io/versions/2025.06/init/lmod/bash')
         beforeScript.endsWith('echo "existing script"')
     }
 }

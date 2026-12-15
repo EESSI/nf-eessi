@@ -40,8 +40,8 @@ class EessiObserver implements TraceObserver {
         
         String initScript = """\
             export EESSI_SILENT=1
-            if [ -f /cvmfs/software.eessi.io/versions/${eessiVersion}/init/bash ]; then
-                source /cvmfs/software.eessi.io/versions/${eessiVersion}/init/bash
+            if [ -f /cvmfs/software.eessi.io/versions/${eessiVersion}/init/lmod/bash ]; then
+                source /cvmfs/software.eessi.io/versions/${eessiVersion}/init/lmod/bash
             fi
             """.stripIndent()
 
