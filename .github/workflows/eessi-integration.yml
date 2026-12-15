@@ -48,8 +48,6 @@ jobs:
           module load Nextflow
           echo "NEXTFLOW_BIN=$(which nextflow)" >> "$GITHUB_ENV"
 
-
-
       - name: Run EESSI integration test
         shell: bash
         run: |
