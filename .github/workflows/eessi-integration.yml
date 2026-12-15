@@ -37,11 +37,18 @@ jobs:
         run: |
           module load Java/21
           ./gradlew --no-daemon install
+      
+      - name: Get Nextflow binary path
+        run: |
+          module load Nextflow
+          echo "NEXTFLOW_BIN=$(which nextflow)" >> "$GITHUB_ENV"
+
+
 
       - name: Run EESSI integration test
         shell: bash
         run: |
-          module load Nextflow
-          nextflow -version
-          nextflow run examples/main.nf -c examples/eessi.config -ansi-log false
+          module --force purge
+          $NEXTFLOW_BIN -version
+          $NEXTFLOW_BIN run examples/main.nf -c examples/eessi.config -ansi-log false
 
