@@ -30,12 +30,12 @@ jobs:
 
       - name: Build and test plugin
         run: |
-          module load Nextflow
+          module load Java/21
           ./gradlew --no-daemon clean test assemble
 
       - name: Install plugin
         run: |
-          module load Nextflow
+          module load Java/21
           ./gradlew --no-daemon install
 
       - name: Run EESSI integration test
