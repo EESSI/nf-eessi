@@ -1,0 +1,57 @@
+
+name: EESSI integration
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eessi-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  integration:
+    name: EESSI integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up EESSI
+        uses: eessi/github-action-eessi@v3
+        with:
+          eessi_stack_version: '2025.06'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Build and test plugin
+        run: |
+          module load Java/21
+          gradle --no-daemon clean test assemble
+
+      - name: Install plugin
+        run: |
+          module load Java/21
+          gradle --no-daemon install
+      
+      - name: Get Nextflow binary path
+        run: |
+          module load Nextflow
+          echo "NEXTFLOW_BIN=$(which nextflow)" >> "$GITHUB_ENV"
+
+      - name: Run EESSI integration test
+        shell: bash
+        run: |
+          module --force purge
+          $NEXTFLOW_BIN -version
+          $NEXTFLOW_BIN run examples/main.nf -c examples/eessi.config -ansi-log false
+
