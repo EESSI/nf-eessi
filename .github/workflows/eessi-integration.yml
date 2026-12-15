@@ -28,20 +28,20 @@ jobs:
         with:
           eessi_stack_version: '2025.06'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-        with:
-          cache-provider: basic
+#      - name: Setup Gradle
+#        uses: gradle/actions/setup-gradle@v6
+#        with:
+#          cache-provider: basic
 
       - name: Build and test plugin
         run: |
           module load Java/21
-          gradle --no-daemon clean test assemble
+          ./gradlew --no-daemon clean test assemble
 
       - name: Install plugin
         run: |
           module load Java/21
-          gradle --no-daemon install
+          ./gradlew --no-daemon install
       
       - name: Get Nextflow binary path
         run: |
