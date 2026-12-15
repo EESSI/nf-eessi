@@ -28,6 +28,9 @@ jobs:
         with:
           eessi_stack_version: '2025.06'
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
       - name: Build and test plugin
         run: |
           module load Java/21
