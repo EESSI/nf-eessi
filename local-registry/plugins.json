@@ -1,0 +1,15 @@
+[
+  {
+    "id": "nf-eessi",
+    "provider": "eessi",
+    "releases": [
+      {
+        "version": "0.1.0",
+        "url": "http://127.0.0.1:8765/build/distributions/nf-eessi-0.1.0.zip",
+        "date": "2026-09-16T00:00:00Z",
+        "sha512sum": "7e8029cf4626f202f1470f5c2eca1d7411d736194a79cbeda997550c5e6d0b5d6f623cfe09bf35a06ef4df8ea9b5e8df42bbded71964559ee24dedc90b182242",
+        "requires": ">=25.10.0"
+      }
+    ]
+  }
+]
