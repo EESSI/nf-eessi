@@ -1,5 +1,5 @@
 process testEessi {
-    module 'Python/3.10.8-GCCcore-12.2.0'
+    module 'EESSI/2023.06', 'Python/3.10.8-GCCcore-12.2.0'
 
     output:
     stdout
