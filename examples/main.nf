@@ -11,14 +11,14 @@ process testNfEessi {
 }
 
 process testEessi2023 {
-    module 'EESSI/2023.06', 'Python/3.10.8-GCCcore-12.2.0'
+    module 'EESSI/2026.06', 'Python/3.14.2-GCCcore-15.2.0'
 
     output:
     stdout
 
     script:
     '''
-    echo "- Test for checking nf-eessi python module for 2023.06 -"
+    echo "- Test for checking nf-eessi python module for 2026.06 -"
     echo "Loaded Python path:"
     which python3
     echo NF_EESSI_VERSION="$NF_EESSI_VERSION"
