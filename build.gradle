@@ -10,6 +10,7 @@ nextflowPlugin {
     provider = 'eessi'
     className = 'eessi.plugin.EessiPlugin'
     extensionPoints = [
+        'eessi.plugin.EessiConfig',
         'eessi.plugin.EessiFactory'
     ]
 
