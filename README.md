@@ -26,7 +26,7 @@ plugins {
 
 eessi {
     enabled = true
-    version = '2023.06' // default: '2023.06'
+    version = '2023.06' // default: '2025.06'
 }
 ```
 
@@ -36,7 +36,7 @@ Define a standard Nextflow process using the `module` directive:
 
 ```nextflow
 process testEessi {
-    module 'Python/3.10.8-GCCcore-12.2.0'
+    module 'EESSI/2023.06', 'Python/3.10.8-GCCcore-12.2.0'
 
     output:
     stdout

@@ -30,8 +30,8 @@ class EessiObserver implements TraceObserver {
 
     EessiObserver(Session session) {
         this.session = session
-        // Read version from nextflow.config, defaulting to 2023.06
-        this.eessiVersion = (session?.config?.navigate('eessi.version') ?: '2023.06') as String
+        // Read version from nextflow.config, defaulting to 2025.06
+        this.eessiVersion = (session?.config?.navigate('eessi.version') ?: '2025.06') as String
     }
 
     @Override
@@ -43,6 +43,8 @@ class EessiObserver implements TraceObserver {
             if [ -f /cvmfs/software.eessi.io/versions/${eessiVersion}/init/lmod/bash ]; then
                 source /cvmfs/software.eessi.io/versions/${eessiVersion}/init/lmod/bash
             fi
+            export NF_EESSI_VERSION="${eessiVersion}"
+            export NF_EESSI_SOFTWARE_PATH="\$EESSI_SOFTWARE_PATH"
             """.stripIndent()
 
         if (task.config.beforeScript) {
