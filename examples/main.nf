@@ -10,7 +10,7 @@ process testNfEessi {
     '''
 }
 
-process testEessi2023 {
+process testEessi2026 {
     module 'EESSI/2026.06', 'Python/3.14.2-GCCcore-15.2.0'
 
     output:
@@ -44,6 +44,6 @@ process testEessi2025 {
 
 workflow {
     testNfEessi() | view
-    testEessi2023() | view
+    testEessi2026() | view
     testEessi2025() | view
 }
