@@ -23,9 +23,23 @@ nextflow run main.nf -c eessi.config
 
 ### Expected Output
 
+If EESSI is available where the task is run, the output should be similar to
 ```text
-executor >  local (1)
-[dd/cf132f] testEessi | 1 of 1 ✔
 Loaded Python path:
 /cvmfs/software.eessi.io/versions/2023.06/software/linux/x86_64/intel/haswell/software/Python/3.10.8-GCCcore-12.2.0/bin/python3
+- Test for checking nf-eessi environment variables -
+NF_EESSI_VERSION=2023.06
+NF_EESSI_SOFTWARE_PATH=/cvmfs/software.eessi.io/versions/2025.06/software/linux/aarch64/neoverse_n1
+
+- Test for checking nf-eessi python module for 2025.06 -
+Loaded Python path:
+/cvmfs/software.eessi.io/versions/2025.06/software/linux/aarch64/neoverse_n1/software/Python/3.13.5-GCCcore-14.3.0/bin/python3
+NF_EESSI_VERSION=2023.06
+NF_EESSI_SOFTWARE_PATH=/cvmfs/software.eessi.io/versions/2025.06/software/linux/aarch64/neoverse_n1
+
+- Test for checking nf-eessi python module for 2023.06 -
+Loaded Python path:
+/cvmfs/software.eessi.io/versions/2023.06/software/linux/aarch64/neoverse_n1/software/Python/3.10.8-GCCcore-12.2.0/bin/python3
+NF_EESSI_VERSION=2023.06
+NF_EESSI_SOFTWARE_PATH=/cvmfs/software.eessi.io/versions/2025.06/software/linux/aarch64/neoverse_n1
 ```

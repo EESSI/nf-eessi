@@ -1,4 +1,16 @@
-process testEessi {
+process testNfEessi {
+    output:
+    stdout
+
+    script:
+    '''
+    echo "- Test for checking nf-eessi environment variables -"
+    echo NF_EESSI_VERSION="$NF_EESSI_VERSION"
+    echo NF_EESSI_SOFTWARE_PATH="$NF_EESSI_SOFTWARE_PATH"
+    '''
+}
+
+process testEessi2023 {
     module 'EESSI/2023.06', 'Python/3.10.8-GCCcore-12.2.0'
 
     output:
@@ -6,11 +18,32 @@ process testEessi {
 
     script:
     '''
+    echo "- Test for checking nf-eessi python module for 2023.06 -"
     echo "Loaded Python path:"
     which python3
+    echo NF_EESSI_VERSION="$NF_EESSI_VERSION"
+    echo NF_EESSI_SOFTWARE_PATH="$NF_EESSI_SOFTWARE_PATH"
+    '''
+}
+
+process testEessi2025 {
+    module 'EESSI/2025.06', 'Python/3.13.5-GCCcore-14.3.0'
+
+    output:
+    stdout
+
+    script:
+    '''
+    echo "- Test for checking nf-eessi python module for 2025.06 -"
+    echo "Loaded Python path:"
+    which python3
+    echo NF_EESSI_VERSION="$NF_EESSI_VERSION"
+    echo NF_EESSI_SOFTWARE_PATH="$NF_EESSI_SOFTWARE_PATH"
     '''
 }
 
 workflow {
-    testEessi() | view
+    testNfEessi() | view
+    testEessi2023() | view
+    testEessi2025() | view
 }
