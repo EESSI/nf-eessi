@@ -19,16 +19,16 @@ class EessiConfig implements ConfigScope {
     final boolean enabled
 
     @ConfigOption
-    @Description('EESSI software stack version to initialize (default: 2023.06).')
+    @Description('EESSI software stack version to initialize (default: 2025.06).')
     final String version
 
     EessiConfig() {
         this.enabled = true
-        this.version = '2023.06'
+        this.version = '2025.06'
     }
 
     EessiConfig(Map opts) {
         this.enabled = opts?.enabled != null ? opts.enabled as boolean : true
-        this.version = (opts?.version ?: '2023.06') as String
+        this.version = (opts?.version ?: '2025.06') as String
     }
 }
